@@ -1,0 +1,22 @@
+{
+  "name": "tsunami-island-tank",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "verify:physics": "node scripts/verify-physics.mjs",
+    "record:demo": "node scripts/record-and-verify.mjs"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.172.0",
+    "playwright": "^1.59.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

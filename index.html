@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>The Tsunami &amp; Island Tank</title>
+  </head>
+  <body>
+    <div id="viewport"></div>
+
+    <header class="hud-top">
+      <div class="brand-card">
+        <span class="brand-title">The Tsunami &amp; Island Tank</span>
+        <span class="brand-sub" id="sim-stats">t = 0.0s · 60 fps</span>
+      </div>
+
+      <div class="preset-bar" id="preset-bar"></div>
+
+      <div class="status-bar">
+        <button class="pill-btn warm" id="btn-demo-fault" title="Trigger dramatic seafloor fault rupture">⚡ Rupture Fault</button>
+        <button class="pill-btn" id="btn-heatmap" title="Toggle Max Flood Depth inundation heatmap">🌡 Flood Heatmap</button>
+        <button class="pill-btn" id="btn-pause" title="Pause or resume simulation">⏸ Pause</button>
+        <button class="pill-btn" id="btn-reset" title="Reset current island map">↺ Reset</button>
+      </div>
+    </header>
+
+    <aside class="heatmap-legend" id="heatmap-legend">
+      <div class="gauge-title">Max Flood Depth (m)</div>
+      <div class="legend-bar"></div>
+      <div class="legend-ticks">
+        <span>0.2m</span>
+        <span>2m</span>
+        <span>5m</span>
+        <span>10m+</span>
+      </div>
+    </aside>
+
+    <aside class="gauge-panel" id="gauge-panel">
+      <div class="gauge-header">
+        <span class="gauge-title">Tide-Gauge Buoys (m)</span>
+        <button class="pill-btn" id="btn-toggle-gauge" style="padding:3px 7px;font-size:11px;">Hide</button>
+      </div>
+      <canvas id="gauge-canvas"></canvas>
+      <div class="buoy-list" id="buoy-list"></div>
+    </aside>
+
+    <footer class="hud-bottom">
+      <div class="tool-hint" id="tool-hint">Drag to orbit · Pinch or scroll to zoom · Pick a tool below to sculpt or launch waves</div>
+      <div class="tool-dock" id="tool-dock">
+        <button class="tool-btn active" data-tool="orbit">🧭 Orbit</button>
+        <div class="divider"></div>
+        <button class="tool-btn" data-tool="raise">⛰ Raise</button>
+        <button class="tool-btn" data-tool="lower">🕳 Lower</button>
+        <button class="tool-btn" data-tool="seawall">🧱 Seawall</button>
+        <div class="divider"></div>
+        <button class="tool-btn trigger" data-tool="fault">⚡ Fault Line</button>
+        <button class="tool-btn trigger" data-tool="landslide">🌊 Landslide</button>
+        <button class="tool-btn trigger" data-tool="meteor">☄ Meteor</button>
+        <button class="tool-btn" data-tool="buoy">📍 Drop Buoy</button>
+        <div class="divider"></div>
+        <label class="slider-wrap">
+          Size
+          <input type="range" id="brush-size" min="20" max="90" value="45" />
+        </label>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
